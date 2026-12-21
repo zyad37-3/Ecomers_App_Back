@@ -25,9 +25,11 @@ export class AuthenticationController {
     ) {
         console.log({body});
         
-        const data =await this.authenticationService.login(body)
-        return { message: "Done Login" ,body }
+        const data =await this.authenticationService.signup(body)
+        return { message: "Done signup" ,data }
     }
+
+
     @Get("login")
     login() {
         return { message: "Done Login" }

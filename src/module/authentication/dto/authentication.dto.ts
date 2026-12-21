@@ -19,19 +19,15 @@ export class SightUpDto {
     @IsNotEmpty({ message: "you should write" })
     password: string;
 
-//مش موجود  password وال confirmPassword عشان ميطبعش ارور لل
+    //مش موجود  password وال confirmPassword عشان ميطبعش ارور لل
     @ValidateIf((value) => {
         return value.password
     })
     @IsMatch("password")
     confirmPassword: string;
 
+    phone: string;
 
-
-    @Max(150)
-    @Min(18)
-    @IsOptional()
-    age: number;
 
 }
 
