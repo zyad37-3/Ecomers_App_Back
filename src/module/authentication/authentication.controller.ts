@@ -1,6 +1,8 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post, Query, Redirect, Res } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post, Query, Redirect, Res, ValidationPipe } from "@nestjs/common";
 import type { Response } from "express";
 import { AuthenticationService } from './authentication.Service.js';
+import { CValidationPipe } from "../../common/pipe/custom.validation.pipe.js";
+import { SightUpDto } from "./dto/authentication.dto.js";
 
 @Controller("auth")
 export class AuthenticationController {
@@ -10,12 +12,21 @@ export class AuthenticationController {
 
     @Post("sighup")
    async signup(
-        @Body("age",ParseIntPipe) age:number ,
-        @Body() body:any,
+        
+        @Body( new ValidationPipe({
+        // dismissDefaultMessages:true,
+        // disableErrorMessages:true,
+        // skipUndefinedProperties:true,
+        // skipNullProperties:true
+        // skipMissingProperties:true,
+        whitelist:true
+        })) body:SightUpDto,
         
     ) {
+        console.log({body});
+        
         const data =await this.authenticationService.login(body)
-        return { message: "Done Login" ,age }
+        return { message: "Done Login" ,body }
     }
     @Get("login")
     login() {
