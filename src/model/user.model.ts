@@ -105,4 +105,5 @@ export class User implements IUser {
 
 export const userSchema = SchemaFactory.createForClass(User);
 export type HUser = HydratedDocument<IUser>
+// @InjectModel(User.name) وبعد كده نقدر نطلبه باستخدام  User Model هنا سجلنا الـ 
 export const UserModel = MongooseModule.forFeature([{ name: User.name, schema: userSchema }])
